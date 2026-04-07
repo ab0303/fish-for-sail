@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cicnuu15jprb6"]
+
+[ext_resource type="Script" uid="uid://bbk7ll2crvhlf" path="res://Reusables/item.gd" id="1_pb85n"]
+[ext_resource type="Texture2D" uid="uid://4k3mvufano4l" path="res://Items/egglemon_fish/egglemon_fish.png" id="2_huc1m"]
+[ext_resource type="PackedScene" uid="uid://bwwt3p5hu245q" path="res://Items/CookedFish/cooked_fish_v1.glb" id="2_l10u4"]
+[ext_resource type="PackedScene" uid="uid://xyf51rd4pl7a" path="res://Decor/Lemon.glb" id="3_huc1m"]
+
+[node name="egglemon_fish" type="Node3D" unique_id=427871969]
+transform = Transform3D(2.025, 0, 0, 0, 2.025, 0, 0, 0, 2.025, 0, 0, 0)
+script = ExtResource("1_pb85n")
+type = "egglemon_fish"
+img = ExtResource("2_huc1m")
+
+[node name="cooked_fish_v1" parent="." unique_id=2005368131 instance=ExtResource("2_l10u4")]
+transform = Transform3D(0.175, 0, 0, 0, 0.175, 0, 0, 0, 0.175, 0, 0, 0)
+
+[node name="Lemon" parent="." unique_id=762262166 instance=ExtResource("3_huc1m")]
+transform = Transform3D(-0.05913256, -0.003056574, -0.009695195, 0.0030972767, -0.059919998, 0, -0.009682268, -0.0005004784, 0.059211507, 0.22064093, 0, 0.15210016)

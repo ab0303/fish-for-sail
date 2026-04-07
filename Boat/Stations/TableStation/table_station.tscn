@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bldp72t5uka5s"]
+
+[ext_resource type="PackedScene" uid="uid://dxui8y73ive5c" path="res://Reusables/interactable_area.tscn" id="1_75yye"]
+[ext_resource type="Script" uid="uid://cuht20y6i648p" path="res://Boat/Stations/TableStation/normal_table.gd" id="1_e5gtc"]
+[ext_resource type="PackedScene" uid="uid://bko30qp57ydjd" path="res://Items/Table/table.glb" id="2_e5gtc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8t17y"]
+size = Vector3(2.3923645, 2.0444336, 1.8534546)
+
+[node name="NormalTable" type="StaticBody3D" unique_id=1930660216 node_paths=PackedStringArray("InteractableArea")]
+script = ExtResource("1_e5gtc")
+InteractableArea = NodePath("InteractableArea")
+
+[node name="InteractableArea" parent="." unique_id=287222953 node_paths=PackedStringArray("slot_markers") instance=ExtResource("1_75yye")]
+slot_markers = [NodePath("Marker3D")]
+
+[node name="Marker3D" parent="InteractableArea" index="0" unique_id=1011194072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4908525, 0)
+
+[node name="CollisionShape3D" parent="InteractableArea" index="1" unique_id=337957155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015853882, 0.5222168, 0.0077209473)
+shape = SubResource("BoxShape3D_8t17y")
+
+[node name="table" parent="." unique_id=364026694 instance=ExtResource("2_e5gtc")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1211013423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015853882, 0.5222168, 0.0077209473)
+shape = SubResource("BoxShape3D_8t17y")
+
+[editable path="InteractableArea"]

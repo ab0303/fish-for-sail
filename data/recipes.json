@@ -1,0 +1,17 @@
+[
+	{
+		"result": "cooked_fish",
+		"ingredients": ["fish"],
+		"actions": ["cook"]
+	},
+	{
+		"result": "egglemon_fish",
+		"ingredients": ["cooked_fish","lemon"],
+		"actions": ["combine"]
+	},
+	{
+		"result": "plate",
+		"ingredients": ["dirty_plate"],
+		"actions": ["clean"]
+	}
+]

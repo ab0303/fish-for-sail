@@ -1,0 +1,545 @@
+[gd_scene format=3 uid="uid://b7eyujrx3cqu3"]
+
+[ext_resource type="Texture2D" uid="uid://bhnvy6qugpvl2" path="res://Decor/kloofendal_48d_partly_cloudy_puresky_4k.exr" id="1_iik81"]
+[ext_resource type="PackedScene" uid="uid://5lmiyk6jk4oq" path="res://Player/Player.tscn" id="2_p3kjn"]
+[ext_resource type="PackedScene" uid="uid://d2bvs4f0a6h0n" path="res://Decor/floor.glb" id="3_667yp"]
+[ext_resource type="PackedScene" uid="uid://cv234xp8dpxra" path="res://Customers/customer_boat.tscn" id="6_wlb8o"]
+[ext_resource type="PackedScene" uid="uid://c4fi811nm7nd4" path="res://Stations/FishingStation/fishing_station.tscn" id="8_ewo2t"]
+[ext_resource type="Script" uid="uid://c6fwwibhe7jiy" path="res://Ingredients/RecipeRegistry.gd" id="9_2h6xc"]
+[ext_resource type="PackedScene" uid="uid://jrhv662lqqmw" path="res://Items/Fish/fish.tscn" id="10_xa6h0"]
+[ext_resource type="Script" uid="uid://ddqitlfifna71" path="res://Levels/boat.gd" id="10_yl507"]
+[ext_resource type="PackedScene" uid="uid://cv6n2ekjxsxth" path="res://Decor/Lemon.tscn" id="11_667yp"]
+[ext_resource type="PackedScene" uid="uid://3c2ggw1bj4tm" path="res://Items/CookedFish/cooked_fish.tscn" id="11_uyoxt"]
+[ext_resource type="PackedScene" uid="uid://cicnuu15jprb6" path="res://Items/egglemon_fish/egglemon_fish.tscn" id="12_u6eu1"]
+[ext_resource type="PackedScene" uid="uid://dmuoydu62bh3s" path="res://Stations/Plate/plate.tscn" id="12_xa6h0"]
+[ext_resource type="PackedScene" uid="uid://bu0g0ps3i0leb" path="res://Stations/CookingStation/cooking_station.tscn" id="13_uyoxt"]
+[ext_resource type="PackedScene" uid="uid://bldp72t5uka5s" path="res://Stations/normal_table.tscn" id="14_667yp"]
+[ext_resource type="PackedScene" uid="uid://3xurqbnxgmlg" path="res://Stations/Plate Station/plate_station.tscn" id="14_kj707"]
+[ext_resource type="PackedScene" uid="uid://bbcpqitl5njkn" path="res://Stations/Lemon Station/lemon_station.tscn" id="15_u6eu1"]
+[ext_resource type="PackedScene" uid="uid://ys16k7an0plv" path="res://Stations/DockStation/dock_station.tscn" id="17_k0six"]
+[ext_resource type="PackedScene" uid="uid://du3a8mnl7g1fc" path="res://Decor/Rock/rock.tscn" id="18_wkhel"]
+[ext_resource type="PackedScene" uid="uid://i28pbcxyapw2" path="res://Stations/WheelStation/wheel_station.tscn" id="18_yl507"]
+[ext_resource type="Script" uid="uid://djueyf7eanrse" path="res://Levels/spawner.gd" id="21_k0six"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_r3fl7"]
+panorama = ExtResource("1_iik81")
+
+[sub_resource type="Sky" id="Sky_jka67"]
+sky_material = SubResource("PanoramaSkyMaterial_r3fl7")
+
+[sub_resource type="Environment" id="Environment_i5arm"]
+background_mode = 2
+sky = SubResource("Sky_jka67")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="Shader" id="Shader_a0tk4"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.6.stable's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix, depth_draw_always, cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 albedo : source_color;
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform ivec2 albedo_texture_size;
+uniform float point_size : hint_range(0.1, 128.0, 0.1);
+
+uniform float roughness : hint_range(0.0, 1.0);
+uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 metallic_texture_channel;
+uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
+
+uniform float specular : hint_range(0.0, 1.0, 0.01);
+uniform float metallic : hint_range(0.0, 1.0, 0.01);
+
+uniform sampler2D texture_refraction : filter_linear_mipmap, repeat_enable;
+uniform float refraction : hint_range(-1.0, 1.0, 0.001);
+uniform vec4 refraction_texture_channel;
+uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_linear_mipmap;
+uniform sampler2D depth_texture : hint_depth_texture, repeat_disable, filter_nearest;
+
+uniform sampler2D texture_normal : hint_roughness_normal, filter_linear_mipmap, repeat_enable;
+uniform float normal_scale : hint_range(-16.0, 16.0);
+varying vec3 uv1_triplanar_pos;
+
+uniform float uv1_blend_sharpness : hint_range(0.0, 150.0, 0.001);
+varying vec3 uv1_power_normal;
+
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+uniform vec3 uv2_scale;
+uniform vec3 uv2_offset;
+
+void vertex() {
+	vec3 normal = MODEL_NORMAL_MATRIX * NORMAL;
+
+	TANGENT = vec3(0.0, 0.0, -1.0) * abs(normal.x);
+	TANGENT += vec3(1.0, 0.0, 0.0) * abs(normal.y);
+	TANGENT += vec3(1.0, 0.0, 0.0) * abs(normal.z);
+	TANGENT = inverse(MODEL_NORMAL_MATRIX) * normalize(TANGENT);
+
+	BINORMAL = vec3(0.0, 1.0, 0.0) * abs(normal.x);
+	BINORMAL += vec3(0.0, 0.0, -1.0) * abs(normal.y);
+	BINORMAL += vec3(0.0, 1.0, 0.0) * abs(normal.z);
+	BINORMAL = inverse(MODEL_NORMAL_MATRIX) * normalize(BINORMAL);
+
+	// UV1 Triplanar: Enabled (with World Triplanar)
+	uv1_power_normal = pow(abs(normal), vec3(uv1_blend_sharpness));
+	uv1_triplanar_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz * uv1_scale + uv1_offset + TIME * 0.01;
+	uv1_power_normal /= dot(uv1_power_normal, vec3(1.0));
+	uv1_triplanar_pos *= vec3(1.0, -1.0, 1.0);
+}
+
+vec4 triplanar_texture(sampler2D p_sampler, vec3 p_weights, vec3 p_triplanar_pos) {
+	vec4 samp = vec4(0.0);
+	samp += texture(p_sampler, p_triplanar_pos.xy) * p_weights.z;
+	samp += texture(p_sampler, p_triplanar_pos.xz) * p_weights.y;
+	samp += texture(p_sampler, p_triplanar_pos.zy * vec2(-1.0, 1.0)) * p_weights.x;
+	return samp;
+}
+
+void fragment() {
+	vec4 albedo_tex = triplanar_texture(texture_albedo, uv1_power_normal, uv1_triplanar_pos);
+	ALBEDO = albedo.rgb * albedo_tex.rgb;
+
+	float metallic_tex = dot(triplanar_texture(texture_metallic, uv1_power_normal, uv1_triplanar_pos), metallic_texture_channel);
+	METALLIC = metallic_tex * metallic;
+	SPECULAR = specular;
+
+	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
+	float roughness_tex = dot(triplanar_texture(texture_roughness, uv1_power_normal, uv1_triplanar_pos), roughness_texture_channel);
+	ROUGHNESS = roughness_tex * roughness;
+
+	// Normal Map: Enabled
+	NORMAL_MAP = triplanar_texture(texture_normal, uv1_power_normal, uv1_triplanar_pos).rgb;
+	NORMAL_MAP_DEPTH = normal_scale;
+
+	// Refraction: Enabled (with normal map texture)
+	vec3 unpacked_normal = NORMAL_MAP;
+	unpacked_normal.xy = unpacked_normal.xy * 2.0 - 1.0;
+	unpacked_normal.z = sqrt(max(0.0, 1.0 - dot(unpacked_normal.xy, unpacked_normal.xy)));
+	vec3 ref_normal = normalize(mix(
+			NORMAL,
+			TANGENT * unpacked_normal.x + BINORMAL * unpacked_normal.y + NORMAL * unpacked_normal.z,
+			NORMAL_MAP_DEPTH));
+	vec2 ref_ofs = SCREEN_UV - ref_normal.xy * dot(triplanar_texture(texture_refraction, uv1_power_normal, uv1_triplanar_pos), refraction_texture_channel) * refraction;
+
+	float ref_amount = 1.0 - albedo.a * albedo_tex.a;
+
+	float refraction_depth_tex = textureLod(depth_texture, ref_ofs, 0.0).r;
+	vec4 ndc = OUTPUT_IS_SRGB ? vec4(vec3(SCREEN_UV, refraction_depth_tex) * 2.0 - 1.0, 1.0) : vec4(SCREEN_UV * 2.0 - 1.0, refraction_depth_tex, 1.0);
+	vec4 refraction_view_pos = INV_PROJECTION_MATRIX * ndc;
+	refraction_view_pos.xyz /= refraction_view_pos.w;
+
+	// If the depth buffer is lower then the model's Z position, use the refracted UV, otherwise use the normal screen UV.
+	// At low depth differences, decrease refraction intensity to avoid sudden discontinuities.
+	EMISSION += textureLod(screen_texture, mix(SCREEN_UV, ref_ofs, smoothstep(0.0, 1.0, VERTEX.z - refraction_view_pos.z)), ROUGHNESS * 8.0).rgb * ref_amount * EXPOSURE;
+	ALBEDO *= 1.0 - ref_amount;
+	// Force transparency on the material (required for refraction).
+	ALPHA = 1.0;
+}
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_noarx"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_a0tk4"]
+noise = SubResource("FastNoiseLite_noarx")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r3fl7"]
+render_priority = 0
+shader = SubResource("Shader_a0tk4")
+shader_parameter/albedo = Color(0.16727337, 0.38595286, 0.7773615, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 0.1
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/texture_refraction = SubResource("NoiseTexture2D_a0tk4")
+shader_parameter/refraction = 0.05
+shader_parameter/refraction_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/texture_normal = SubResource("NoiseTexture2D_a0tk4")
+shader_parameter/normal_scale = 1.0
+shader_parameter/uv1_blend_sharpness = 1.0
+shader_parameter/uv1_scale = Vector3(0.01, 0.01, 0.01)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jka67"]
+material = SubResource("ShaderMaterial_r3fl7")
+size = Vector3(4000, 1, 4000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7yrbw"]
+size = Vector3(12.4823, 3.4558105, 11.168823)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wlb8o"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_wkhel"]
+vertices = PackedVector3Array(-499, -0.12472248, -999, -499, -0.12472248, 999, 499, -0.12472248, 999, 499, -0.12472248, -999)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+cell_size = 1.0
+cell_height = 1.0
+agent_height = 2.0
+
+[node name="TestWorld" type="Node3D" unique_id=1686036358]
+
+[node name="Skybox" type="WorldEnvironment" parent="." unique_id=1019902454]
+environment = SubResource("Environment_i5arm")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=795701722]
+transform = Transform3D(1, 0, 0, 0, 0.46792984, 0.88376564, 0, -0.88376564, 0.46792984, 0, 30.688566, 19.545235)
+shadow_enabled = true
+sky_mode = 1
+
+[node name="Ocean" type="MeshInstance3D" parent="." unique_id=1251053277]
+transform = Transform3D(0.1, 0, 0, 0, 0.099999994, 0, 0, 0, 0.1, 0, -2, 0)
+mesh = SubResource("BoxMesh_jka67")
+
+[node name="RecipeRegistry" type="Node" parent="." unique_id=845685138]
+script = ExtResource("9_2h6xc")
+fish_scene = ExtResource("10_xa6h0")
+cooked_fish_scene = ExtResource("11_uyoxt")
+plate_scene = ExtResource("12_xa6h0")
+lemon_scene = ExtResource("11_667yp")
+egglemon_scene = ExtResource("12_u6eu1")
+
+[node name="Boat" type="CharacterBody3D" parent="." unique_id=2029315526 groups=["main_boat"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3515635, 0)
+safe_margin = 0.1
+script = ExtResource("10_yl507")
+
+[node name="Platforms" type="Node3D" parent="Boat" unique_id=1031272776]
+
+[node name="floor4 (2)" parent="Boat/Platforms" unique_id=897679565 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2425103, 0)
+
+[node name="floor4 (2)2" parent="Boat/Platforms" unique_id=1953790102 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5126953, -1.2425103, 0)
+
+[node name="floor4 (2)3" parent="Boat/Platforms" unique_id=1521478461 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.093652, -1.2425103, 0)
+
+[node name="floor4 (2)4" parent="Boat/Platforms" unique_id=2078409982 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5198193, -1.2425103, 0)
+
+[node name="floor4 (2)5" parent="Boat/Platforms" unique_id=1659052369 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0287848, -1.2425103, 0)
+
+[node name="floor4 (2)6" parent="Boat/Platforms" unique_id=386497535 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2425103, 2.8543224)
+
+[node name="floor4 (2)7" parent="Boat/Platforms" unique_id=2134058588 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5126953, -1.2425103, 2.8543224)
+
+[node name="floor4 (2)8" parent="Boat/Platforms" unique_id=2080265319 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.093652, -1.2425103, 2.8543224)
+
+[node name="floor4 (2)9" parent="Boat/Platforms" unique_id=220635641 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5198193, -1.2425103, 2.8543224)
+
+[node name="floor4 (2)10" parent="Boat/Platforms" unique_id=177318415 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0988655, -1.2425103, 2.8543224)
+
+[node name="floor4 (2)11" parent="Boat/Platforms" unique_id=1355949773 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2425103, 5.5834646)
+
+[node name="floor4 (2)12" parent="Boat/Platforms" unique_id=1180008353 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5126953, -1.2425103, 5.5834646)
+
+[node name="floor4 (2)13" parent="Boat/Platforms" unique_id=886330409 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.093652, -1.2425103, 5.5834646)
+
+[node name="floor4 (2)14" parent="Boat/Platforms" unique_id=380018049 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5198193, -1.2425103, 5.5834646)
+
+[node name="floor4 (2)15" parent="Boat/Platforms" unique_id=1780802274 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0988655, -1.2425103, 5.5834646)
+
+[node name="floor4 (2)16" parent="Boat/Platforms" unique_id=894814407 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2425103, 8.420999)
+
+[node name="floor4 (2)17" parent="Boat/Platforms" unique_id=1904758786 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5126953, -1.2425103, 8.420999)
+
+[node name="floor4 (2)18" parent="Boat/Platforms" unique_id=1652227121 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.093652, -1.2425103, 8.420999)
+
+[node name="floor4 (2)19" parent="Boat/Platforms" unique_id=714307499 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5198193, -1.2425103, 8.420999)
+
+[node name="floor4 (2)20" parent="Boat/Platforms" unique_id=1803278989 instance=ExtResource("3_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0988655, -1.2425103, 8.420999)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Boat/Platforms" unique_id=1613606679]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boat/Platforms/StaticBody3D" unique_id=1310971688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4657593, -1.9979248, 4.020447)
+shape = SubResource("BoxShape3D_7yrbw")
+
+[node name="Stations" type="Node3D" parent="Boat" unique_id=941134676]
+
+[node name="WheelStation" parent="Boat/Stations" unique_id=1489589383 instance=ExtResource("18_yl507")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26939657, -0.586292, -0.3120103)
+
+[node name="PlateStation" parent="Boat/Stations" unique_id=1494209402 instance=ExtResource("14_kj707")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.53212, 0, 7.687456)
+
+[node name="NormalTable" parent="Boat/Stations" unique_id=983167163 instance=ExtResource("14_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4818878, 0.004157597, 0.2572453)
+
+[node name="NormalTable2" parent="Boat/Stations" unique_id=780655282 instance=ExtResource("14_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.246423, 0.004157597, 0.2572453)
+
+[node name="NormalTable3" parent="Boat/Stations" unique_id=2023452531 instance=ExtResource("14_667yp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.851529, 0.004157597, 0.2572453)
+
+[node name="CookingStation" parent="Boat/Stations" unique_id=968797630 instance=ExtResource("13_uyoxt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0785608, 0.0041576624, 7.8487625)
+
+[node name="Lemon_station" parent="Boat/Stations" unique_id=1138952986 instance=ExtResource("15_u6eu1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.116936, 0.1159749, 8.490157)
+
+[node name="FishingStation" parent="Boat/Stations" unique_id=2035628573 instance=ExtResource("8_ewo2t")]
+transform = Transform3D(-0.054270506, 0, 0.9985262, 0, 1, 0, -0.9985262, 0, -0.054270506, -2.818777, -0.488571, 1.7813454)
+
+[node name="DockStation" parent="Boat/Stations" unique_id=1215505033 instance=ExtResource("17_k0six")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.750562, -0.4217906, 2.7801461)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boat" unique_id=86962637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.633893, 0)
+shape = SubResource("SphereShape3D_wlb8o")
+
+[node name="Player" parent="Boat" unique_id=351450053 instance=ExtResource("2_p3kjn")]
+transform = Transform3D(0.9998477, 0, 0.017452406, 0, 1, 0, -0.017452406, 0, 0.9998477, 0, -0.23694086, 1.1797724)
+
+[node name="Camera3D" type="Camera3D" parent="Boat" unique_id=186837528]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 4.630924, 9.63643, 10.449791)
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="Boat" unique_id=487664978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5950046, -0.90560794, 3.8188481)
+radius = 12.0
+vertices = PackedVector3Array(-6.3859167, 0, -5.3802185, 6.029526, 0, -5.4104266, 6.12015, 0, 5.8269086, -6.4161234, 0, 5.857116)
+affect_navigation_mesh = true
+
+[node name="WorldDecoration" type="Node3D" parent="." unique_id=1340273377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.2508354, -61.79857)
+
+[node name="Rock" parent="WorldDecoration" unique_id=1444525277 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.9440625, 0, 0.49266708, 0, 2.985, 0, -0.49266708, 0, 2.9440625, 29.230297, 0, 0)
+
+[node name="Rock2" parent="WorldDecoration" unique_id=549377141 instance=ExtResource("18_wkhel")]
+transform = Transform3D(0.31201732, 0, 2.9686477, 0, 2.985, 0, -2.9686477, 0, 0.31201732, -17.741013, 0, -9.417372)
+
+[node name="Rock3" parent="WorldDecoration" unique_id=1215801535 instance=ExtResource("18_wkhel")]
+transform = Transform3D(-0.7695141, 0, 1.510256, 0, 1.695, 0, -1.510256, 0, -0.7695141, -11.280835, 0, 53.775146)
+
+[node name="Rock4" parent="WorldDecoration" unique_id=1903814341 instance=ExtResource("18_wkhel")]
+transform = Transform3D(-4.8514786, 0, 1.2096093, 0, 5, 0, -1.2096093, 0, -4.8514786, 59.0458, 0, 29.59922)
+
+[node name="Rock5" parent="WorldDecoration" unique_id=435052780 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, 46.7279, 0, -112.90661)
+
+[node name="Rock6" parent="WorldDecoration" unique_id=775245451 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -0.2434082, 0, -122.32398)
+
+[node name="Rock7" parent="WorldDecoration" unique_id=1461961500 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, 15.776611, 0, -59.131462)
+
+[node name="Rock8" parent="WorldDecoration" unique_id=560066988 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, 76.5434, 0, -83.30739)
+
+[node name="Rock9" parent="WorldDecoration" unique_id=302249152 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.9440625, 0, 0.49266708, 0, 2.985, 0, -0.49266708, 0, 2.9440625, 139.17433, 0, 0)
+
+[node name="Rock10" parent="WorldDecoration" unique_id=1693302020 instance=ExtResource("18_wkhel")]
+transform = Transform3D(0.31201732, 0, 2.9686477, 0, 2.985, 0, -2.9686477, 0, 0.31201732, 92.20302, 0, -9.417372)
+
+[node name="Rock11" parent="WorldDecoration" unique_id=460350715 instance=ExtResource("18_wkhel")]
+transform = Transform3D(-0.7695141, 0, 1.510256, 0, 1.695, 0, -1.510256, 0, -0.7695141, 108.22304, 0, 53.775146)
+
+[node name="Rock12" parent="WorldDecoration" unique_id=1758432727 instance=ExtResource("18_wkhel")]
+transform = Transform3D(-4.8514786, 0, 1.2096093, 0, 5, 0, -1.2096093, 0, -4.8514786, 168.98984, 0, 29.59922)
+
+[node name="Rock13" parent="WorldDecoration" unique_id=556170989 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, 156.67194, 0, -112.90661)
+
+[node name="Rock14" parent="WorldDecoration" unique_id=547805612 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, 109.70062, 0, -122.32398)
+
+[node name="Rock15" parent="WorldDecoration" unique_id=1879432809 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, 125.72064, 0, -59.131462)
+
+[node name="Rock16" parent="WorldDecoration" unique_id=2049359218 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, 186.48743, 0, -83.30739)
+
+[node name="Rock17" parent="WorldDecoration" unique_id=89036209 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.9440625, 0, 0.49266708, 0, 2.985, 0, -0.49266708, 0, 2.9440625, 139.17433, 0, 211.77008)
+
+[node name="Rock18" parent="WorldDecoration" unique_id=2144890004 instance=ExtResource("18_wkhel")]
+transform = Transform3D(0.31201732, 0, 2.9686477, 0, 2.985, 0, -2.9686477, 0, 0.31201732, 92.20302, 0, 202.3527)
+
+[node name="Rock19" parent="WorldDecoration" unique_id=1193177114 instance=ExtResource("18_wkhel")]
+transform = Transform3D(-0.7695141, 0, 1.510256, 0, 1.695, 0, -1.510256, 0, -0.7695141, 108.22304, 0, 265.54523)
+
+[node name="Rock20" parent="WorldDecoration" unique_id=1219245927 instance=ExtResource("18_wkhel")]
+transform = Transform3D(-4.8514786, 0, 1.2096093, 0, 5, 0, -1.2096093, 0, -4.8514786, 168.98984, 0, 241.3693)
+
+[node name="Rock21" parent="WorldDecoration" unique_id=1657016668 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, 156.67194, 0, 98.86347)
+
+[node name="Rock22" parent="WorldDecoration" unique_id=553910228 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, 109.70062, 0, 89.4461)
+
+[node name="Rock23" parent="WorldDecoration" unique_id=1669152353 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, 125.72064, 0, 152.63861)
+
+[node name="Rock24" parent="WorldDecoration" unique_id=1123224591 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, 186.48743, 0, 128.46269)
+
+[node name="Rock25" parent="WorldDecoration" unique_id=461844449 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.9440625, 0, 0.49266708, 0, 2.985, 0, -0.49266708, 0, 2.9440625, -6.5878143, 0, 211.77008)
+
+[node name="Rock26" parent="WorldDecoration" unique_id=1594995325 instance=ExtResource("18_wkhel")]
+transform = Transform3D(0.31201732, 0, 2.9686477, 0, 2.985, 0, -2.9686477, 0, 0.31201732, -53.559128, 0, 202.3527)
+
+[node name="Rock27" parent="WorldDecoration" unique_id=977006005 instance=ExtResource("18_wkhel")]
+transform = Transform3D(-0.7695141, 0, 1.510256, 0, 1.695, 0, -1.510256, 0, -0.7695141, -37.53911, 0, 265.54523)
+
+[node name="Rock28" parent="WorldDecoration" unique_id=1696707878 instance=ExtResource("18_wkhel")]
+transform = Transform3D(-4.8514786, 0, 1.2096093, 0, 5, 0, -1.2096093, 0, -4.8514786, 23.227692, 0, 241.3693)
+
+[node name="Rock29" parent="WorldDecoration" unique_id=1655137321 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, 10.90979, 0, 98.86347)
+
+[node name="CollisionShape3D" parent="WorldDecoration/Rock29" index="1" unique_id=424169941]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000002, 0, 0, 0, 1.0000001, 0, 0.65576184, 0)
+
+[node name="Rock30" parent="WorldDecoration" unique_id=1359690039 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -36.061523, 0, 89.4461)
+
+[node name="Rock31" parent="WorldDecoration" unique_id=1232097582 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -20.041504, 0, 152.63861)
+
+[node name="Rock32" parent="WorldDecoration" unique_id=496134716 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, 40.72528, 0, 128.46269)
+
+[node name="Rock33" parent="WorldDecoration" unique_id=399511464 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.9440625, 0, 0.49266708, 0, 2.985, 0, -0.49266708, 0, 2.9440625, -166.78278, 0, 211.77008)
+
+[node name="Rock34" parent="WorldDecoration" unique_id=829973753 instance=ExtResource("18_wkhel")]
+transform = Transform3D(0.31201732, 0, 2.9686477, 0, 2.985, 0, -2.9686477, 0, 0.31201732, -213.75409, 0, 202.3527)
+
+[node name="Rock35" parent="WorldDecoration" unique_id=735742025 instance=ExtResource("18_wkhel")]
+transform = Transform3D(-0.7695141, 0, 1.510256, 0, 1.695, 0, -1.510256, 0, -0.7695141, -197.73407, 0, 265.54523)
+
+[node name="Rock36" parent="WorldDecoration" unique_id=124894332 instance=ExtResource("18_wkhel")]
+transform = Transform3D(-4.8514786, 0, 1.2096093, 0, 5, 0, -1.2096093, 0, -4.8514786, -136.96727, 0, 241.3693)
+
+[node name="Rock37" parent="WorldDecoration" unique_id=921112108 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -149.28517, 0, 98.86347)
+
+[node name="Rock38" parent="WorldDecoration" unique_id=554994788 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -196.25648, 0, 89.4461)
+
+[node name="Rock39" parent="WorldDecoration" unique_id=672913753 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -180.23647, 0, 152.63861)
+
+[node name="Rock40" parent="WorldDecoration" unique_id=1604424284 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -119.46968, 0, 128.46269)
+
+[node name="Rock41" parent="WorldDecoration" unique_id=1135918614 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.9440625, 0, 0.49266708, 0, 2.985, 0, -0.49266708, 0, 2.9440625, -166.78278, 0, -15.620605)
+
+[node name="Rock42" parent="WorldDecoration" unique_id=953619896 instance=ExtResource("18_wkhel")]
+transform = Transform3D(0.31201732, 0, 2.9686477, 0, 2.985, 0, -2.9686477, 0, 0.31201732, -213.75409, 0, -25.03798)
+
+[node name="Rock43" parent="WorldDecoration" unique_id=803040197 instance=ExtResource("18_wkhel")]
+transform = Transform3D(-0.7695141, 0, 1.510256, 0, 1.695, 0, -1.510256, 0, -0.7695141, -197.73407, 0, 38.15454)
+
+[node name="Rock44" parent="WorldDecoration" unique_id=1984939218 instance=ExtResource("18_wkhel")]
+transform = Transform3D(-4.8514786, 0, 1.2096093, 0, 5, 0, -1.2096093, 0, -4.8514786, -136.96727, 0, 13.978607)
+
+[node name="Rock45" parent="WorldDecoration" unique_id=192639868 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -149.28517, 0, -128.52722)
+
+[node name="Rock46" parent="WorldDecoration" unique_id=2115911497 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -196.25648, 0, -137.94458)
+
+[node name="Rock47" parent="WorldDecoration" unique_id=1938857575 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -180.23647, 0, -74.752075)
+
+[node name="Rock48" parent="WorldDecoration" unique_id=1598424364 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -119.46968, 0, -98.92799)
+
+[node name="Rock49" parent="WorldDecoration" unique_id=555969384 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.9440625, 0, 0.49266708, 0, 2.985, 0, -0.49266708, 0, 2.9440625, -82.37496, 0, -15.620605)
+
+[node name="Rock50" parent="WorldDecoration" unique_id=1164247707 instance=ExtResource("18_wkhel")]
+transform = Transform3D(0.31201732, 0, 2.9686477, 0, 2.985, 0, -2.9686477, 0, 0.31201732, -129.34628, 0, -25.03798)
+
+[node name="Rock51" parent="WorldDecoration" unique_id=43632049 instance=ExtResource("18_wkhel")]
+transform = Transform3D(-0.7695141, 0, 1.510256, 0, 1.695, 0, -1.510256, 0, -0.7695141, -113.326256, 0, 38.15454)
+
+[node name="Rock52" parent="WorldDecoration" unique_id=1641987362 instance=ExtResource("18_wkhel")]
+transform = Transform3D(-4.8514786, 0, 1.2096093, 0, 5, 0, -1.2096093, 0, -4.8514786, -52.559456, 0, 13.978607)
+
+[node name="Rock53" parent="WorldDecoration" unique_id=299058009 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -64.87736, 0, -128.52722)
+
+[node name="Rock54" parent="WorldDecoration" unique_id=444094583 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -111.84867, 0, -137.94458)
+
+[node name="Rock55" parent="WorldDecoration" unique_id=16327535 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -95.82865, 0, -74.752075)
+
+[node name="Rock56" parent="WorldDecoration" unique_id=1783685404 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -35.061867, 0, -98.92799)
+
+[node name="Rock57" parent="WorldDecoration" unique_id=1558426024 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.9440625, 0, 0.49266708, 0, 2.985, 0, -0.49266708, 0, 2.9440625, -82.37496, 0, -15.620605)
+
+[node name="Rock58" parent="WorldDecoration" unique_id=1265156844 instance=ExtResource("18_wkhel")]
+transform = Transform3D(0.31201732, 0, 2.9686477, 0, 2.985, 0, -2.9686477, 0, 0.31201732, -129.34628, 0, -25.03798)
+
+[node name="Rock59" parent="WorldDecoration" unique_id=61288870 instance=ExtResource("18_wkhel")]
+transform = Transform3D(-0.7695141, 0, 1.510256, 0, 1.695, 0, -1.510256, 0, -0.7695141, -113.326256, 0, 38.15454)
+
+[node name="Rock60" parent="WorldDecoration" unique_id=1161570781 instance=ExtResource("18_wkhel")]
+transform = Transform3D(-4.8514786, 0, 1.2096093, 0, 5, 0, -1.2096093, 0, -4.8514786, -52.559456, 0, 13.978607)
+
+[node name="Rock61" parent="WorldDecoration" unique_id=776964754 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -64.87736, 0, -128.52722)
+
+[node name="Rock62" parent="WorldDecoration" unique_id=1075563827 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -111.84867, 0, -137.94458)
+
+[node name="Rock63" parent="WorldDecoration" unique_id=427000375 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -95.82865, 0, -74.752075)
+
+[node name="Rock64" parent="WorldDecoration" unique_id=407568031 instance=ExtResource("18_wkhel")]
+transform = Transform3D(2.7856996, 0, -1.4811828, 0, 3.155, 0, 1.4811828, 0, 2.7856996, -35.061867, 0, -98.92799)
+
+[node name="Spawner" type="Node3D" parent="." unique_id=1680362967 node_paths=PackedStringArray("ocean_mesh", "boat", "customer_container") groups=["customer_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 33.695133)
+script = ExtResource("21_k0six")
+customer_scene = ExtResource("6_wlb8o")
+ocean_mesh = NodePath("../Ocean")
+boat = NodePath("../Boat")
+customer_container = NodePath("../Customers")
+spawn_interval = 4.0
+
+[node name="Customers" type="Node3D" parent="." unique_id=829705227 groups=["customer_container"]]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1959830247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12896729, -1.2056284, -0.08383751)
+navigation_mesh = SubResource("NavigationMesh_wkhel")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D" unique_id=209442530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.6247225, 0)
+use_collision = true
+size = Vector3(1000, 1, 2000)
+
+[editable path="WorldDecoration/Rock29"]

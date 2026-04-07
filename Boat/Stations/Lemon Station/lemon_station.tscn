@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://bbcpqitl5njkn"]
+
+[ext_resource type="Script" uid="uid://bk2h1nis04r6n" path="res://Boat/Stations/FishingStation/source.gd" id="1_ay1xu"]
+[ext_resource type="PackedScene" uid="uid://hn1qhqksmd04" path="res://Decor/Box2.glb" id="2_bf7ws"]
+[ext_resource type="PackedScene" uid="uid://xyf51rd4pl7a" path="res://Decor/Lemon.glb" id="3_01x7e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uprjd"]
+size = Vector3(1.9564819, 2.5164795, 1.8476563)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_gf7eb"]
+
+[node name="Lemon_station" type="StaticBody3D" unique_id=1956946257 node_paths=PackedStringArray("progress", "area")]
+script = ExtResource("1_ay1xu")
+progress = NodePath("Sprite3D/SubViewport/ProgressBar")
+area = NodePath("Area3D")
+instant = true
+source_item = "lemon"
+
+[node name="Box2" parent="." unique_id=1255405814 instance=ExtResource("2_bf7ws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8707334, 0)
+
+[node name="Lemon" parent="." unique_id=762262166 instance=ExtResource("3_01x7e")]
+transform = Transform3D(0.1, 0, 0, 0, -0.090630785, 0.042261828, 0, -0.042261828, -0.090630785, 0, 1.7428768, -0.022157907)
+
+[node name="Lemon2" parent="." unique_id=1610611383 instance=ExtResource("3_01x7e")]
+transform = Transform3D(0.1, 0, 0, 0, -0.090630785, 0.042261828, 0, -0.042261828, -0.090630785, 0, 1.7428768, 0.22360593)
+
+[node name="Lemon3" parent="." unique_id=1050055514 instance=ExtResource("3_01x7e")]
+transform = Transform3D(0.1, 0, 0, 0, -0.090630785, 0.042261828, 0, -0.042261828, -0.090630785, 0, 1.7428768, 0.49158323)
+
+[node name="Lemon4" parent="." unique_id=1969887482 instance=ExtResource("3_01x7e")]
+transform = Transform3D(0.1, 0, 0, 0, -0.090630785, 0.042261828, 0, -0.042261828, -0.090630785, 0, 1.7428768, -0.2766239)
+
+[node name="Lemon5" parent="." unique_id=887793027 instance=ExtResource("3_01x7e")]
+transform = Transform3D(0.1, 0, 0, 0, -0.090630785, 0.042261828, 0, -0.042261828, -0.090630785, 0, 1.7428768, -0.5993782)
+
+[node name="Lemon6" parent="." unique_id=1758107077 instance=ExtResource("3_01x7e")]
+transform = Transform3D(0.1, 0, 0, 0, -0.090630785, 0.042261828, 0, -0.042261828, -0.090630785, -0.7018959, 1.7428768, -0.5993782)
+
+[node name="Lemon7" parent="." unique_id=910490485 instance=ExtResource("3_01x7e")]
+transform = Transform3D(0.1, 0, 0, 0, -0.090630785, 0.042261828, 0, -0.042261828, -0.090630785, -0.7018959, 1.7428768, -0.37262678)
+
+[node name="Lemon8" parent="." unique_id=845357532 instance=ExtResource("3_01x7e")]
+transform = Transform3D(0.1, 0, 0, 0, -0.090630785, 0.042261828, 0, -0.042261828, -0.090630785, -0.7018959, 1.7428768, -0.08585781)
+
+[node name="Lemon9" parent="." unique_id=1939274861 instance=ExtResource("3_01x7e")]
+transform = Transform3D(0.1, 0, 0, 0, -0.090630785, 0.042261828, 0, -0.042261828, -0.090630785, -0.7018959, 1.7428768, 0.20939678)
+
+[node name="Lemon10" parent="." unique_id=356721419 instance=ExtResource("3_01x7e")]
+transform = Transform3D(0.1, 0, 0, 0, -0.090630785, 0.042261828, 0, -0.042261828, -0.090630785, -0.7018959, 1.7428768, 0.48990947)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=282520487 groups=["interactable_area"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=270263789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035980225, 0.75823975, 0.005859375)
+shape = SubResource("BoxShape3D_uprjd")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1756846320]
+transform = Transform3D(0.0033895967, 0.05251233, -0.24363501, -0.006465953, -0.016324723, -0.78283334, -0.289908, 0.0009780708, 0.014611325, -0.79895383, 2.209442, 0.10827303)
+visible = false
+billboard = 1
+transparent = false
+texture = SubResource("ViewportTexture_gf7eb")
+
+[node name="SubViewport" type="SubViewport" parent="Sprite3D" unique_id=1754881494]
+
+[node name="ProgressBar" type="ProgressBar" parent="Sprite3D/SubViewport" unique_id=1386855472]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1531801745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035980225, 0.75823975, 0.005859375)
+shape = SubResource("BoxShape3D_uprjd")

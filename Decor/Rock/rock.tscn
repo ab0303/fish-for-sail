@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://du3a8mnl7g1fc"]
+
+[ext_resource type="PackedScene" uid="uid://bl7hsrp7xg8ui" path="res://Decor/Rock/stylized_rock.glb" id="1_2af5s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2af5s"]
+size = Vector3(2.855713, 2.7178955, 2.5368652)
+
+[node name="Rock" type="StaticBody3D" unique_id=1444525277]
+
+[node name="Sketchfab_Scene" parent="." unique_id=71159750 instance=ExtResource("1_2af5s")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=424169941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028930664, 1.0542603, -0.071899414)
+shape = SubResource("BoxShape3D_2af5s")

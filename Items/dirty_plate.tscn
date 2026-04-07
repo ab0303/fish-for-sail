@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bf7nxmldvlloa"]
+
+[ext_resource type="Script" uid="uid://bbk7ll2crvhlf" path="res://Reusables/item.gd" id="1_lpvn1"]
+[ext_resource type="Texture2D" uid="uid://ope4mulair6s" path="res://Items/egglemon_fish/dirty_plate.png" id="2_bv78e"]
+[ext_resource type="PackedScene" uid="uid://bh8dyxlks7pee" path="res://Items/dirty_plate.glb" id="3_nwj3a"]
+
+[node name="dirty_plate" type="Node3D" unique_id=352326873]
+script = ExtResource("1_lpvn1")
+type = "dirty_plate"
+img = ExtResource("2_bv78e")
+
+[node name="dirty_plate" parent="." unique_id=1328489358 instance=ExtResource("3_nwj3a")]

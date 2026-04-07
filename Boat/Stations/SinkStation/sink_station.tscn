@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://mi35n5tiyfam"]
+
+[ext_resource type="Script" uid="uid://dlao2qxlq81ij" path="res://Reusables/station.gd" id="1_iwqgs"]
+[ext_resource type="PackedScene" uid="uid://cdo5ai2rt3p00" path="res://Boat/Stations/SinkStation/sink.glb" id="2_dnlhv"]
+[ext_resource type="PackedScene" uid="uid://dxui8y73ive5c" path="res://Reusables/interactable_area.tscn" id="3_dnlhv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fxxb4"]
+size = Vector3(1.6576538, 2.1263428, 1.7583008)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_41yf7"]
+viewport_path = NodePath("Sprite3D/SubViewport")
+
+[node name="SinkStation" type="StaticBody3D" unique_id=259907552 node_paths=PackedStringArray("progress", "area")]
+script = ExtResource("1_iwqgs")
+progress = NodePath("Sprite3D/SubViewport/ProgressBar")
+area = NodePath("InteractableArea")
+speed = 30
+action = "clean"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1574711638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019378662, 1.0213785, -0.045654297)
+shape = SubResource("BoxShape3D_fxxb4")
+
+[node name="sink" parent="." unique_id=2037422930 instance=ExtResource("2_dnlhv")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.7469537, 0)
+
+[node name="InteractableArea" parent="." unique_id=287222953 node_paths=PackedStringArray("slot_markers") instance=ExtResource("3_dnlhv")]
+slot_markers = [NodePath("Marker3D")]
+
+[node name="Marker3D" parent="InteractableArea" index="0" unique_id=1011194072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.249923, 0)
+
+[node name="CollisionShape3D" parent="InteractableArea" index="1" unique_id=337957155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019378662, 1.0213785, -0.045654297)
+shape = SubResource("BoxShape3D_fxxb4")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1520711262]
+transform = Transform3D(0.28991768, 7.51271e-05, -0.019493919, -0.006465953, -0.016324725, -0.78283334, -0.002424458, 0.052521378, -0.24329306, -0.74350435, 2.209442, -0.07573557)
+billboard = 1
+transparent = false
+texture = SubResource("ViewportTexture_41yf7")
+
+[node name="SubViewport" type="SubViewport" parent="Sprite3D" unique_id=124433482]
+
+[node name="ProgressBar" type="ProgressBar" parent="Sprite3D/SubViewport" unique_id=39033417]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+
+[editable path="InteractableArea"]

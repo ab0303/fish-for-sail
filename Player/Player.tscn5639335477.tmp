@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://5lmiyk6jk4oq"]
+
+[ext_resource type="Script" uid="uid://ch2cyjn311iow" path="res://Player/player.gd" id="1_fb3t6"]
+[ext_resource type="PackedScene" uid="uid://dh4amlqjiwcim" path="res://Player/model/blobguy_v2.glb" id="2_fb3t6"]
+[ext_resource type="Script" uid="uid://dpkddyg3uf6d2" path="res://Player/player_interactor.gd" id="3_vd578"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c7tqt"]
+radius = 0.1875
+height = 1.1416168
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tok1r"]
+size = Vector3(0.25, 0.25, 0.92321014)
+
+[node name="Player" type="CharacterBody3D" unique_id=351450053 groups=["player"]]
+script = ExtResource("1_fb3t6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1433832497]
+transform = Transform3D(2.375, 0, 0, 0, 2.375, 0, 0, 0, 2.375, 0, 1.180837, 0)
+shape = SubResource("CapsuleShape3D_c7tqt")
+
+[node name="blobguy_v2" parent="." unique_id=1240710713 instance=ExtResource("2_fb3t6")]
+transform = Transform3D(2.375, 0, 0, 0, 2.375, 0, 0, 0, 2.375, 0, 0, 0)
+
+[node name="Marker3D" type="Marker3D" parent="blobguy_v2" unique_id=1204424937]
+transform = Transform3D(0.42105263, 0, 0, 0, 0.42105263, 0, 0, 0, 0.42105263, -0.00592563, 0.69001824, 0.20495705)
+
+[node name="Area3D" type="Area3D" parent="blobguy_v2" unique_id=1058361305]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="blobguy_v2/Area3D" unique_id=1629052823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42781428, 0.35461044)
+shape = SubResource("BoxShape3D_tok1r")
+debug_color = Color(0.9098039, 0, 0.73333335, 1)
+
+[node name="PlayerInteractor" type="Node3D" parent="." unique_id=1240795459 node_paths=PackedStringArray("hand_slot")]
+script = ExtResource("3_vd578")
+hand_slot = NodePath("../blobguy_v2/Marker3D")
+
+[connection signal="area_entered" from="blobguy_v2/Area3D" to="PlayerInteractor" method="_on_area_3d_area_entered"]
+[connection signal="area_exited" from="blobguy_v2/Area3D" to="PlayerInteractor" method="_on_area_3d_area_exited"]

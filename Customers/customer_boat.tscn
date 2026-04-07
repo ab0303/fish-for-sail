@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://cv234xp8dpxra"]
+
+[ext_resource type="Script" uid="uid://dchnm8p2wfbg5" path="res://Customers/customer_boat.gd" id="1_2s3cv"]
+[ext_resource type="PackedScene" uid="uid://dh4amlqjiwcim" path="res://Player/model/blobguy_v2.glb" id="3_2s3cv"]
+[ext_resource type="PackedScene" uid="uid://dq7c87mnu46ov" path="res://Boat/Floor/floor.tscn" id="3_lfnsh"]
+[ext_resource type="PackedScene" uid="uid://dxui8y73ive5c" path="res://Reusables/interactable_area.tscn" id="4_2s3cv"]
+[ext_resource type="PackedScene" uid="uid://bko30qp57ydjd" path="res://Items/Table/table.glb" id="5_lfnsh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e2fbd"]
+size = Vector3(3.9464111, 2.4604492, 3.9271698)
+
+[node name="CustomerBoat" type="Node3D" unique_id=1377824909 node_paths=PackedStringArray("item_tex", "patience_bar")]
+script = ExtResource("1_2s3cv")
+item_tex = NodePath("CanvasLayer/Control/TextureRect")
+patience_speed = 5
+patience_bar = NodePath("CanvasLayer/Control/PatienceBar")
+
+[node name="blobguy_v2" parent="." unique_id=381592949 instance=ExtResource("3_2s3cv")]
+transform = Transform3D(2.28, 0, 0, 0, 2.28, 0, 0, 0, 2.28, 0.9516959, 0.31044054, -0.4587391)
+
+[node name="blobguy_v3" parent="." unique_id=1216792191 instance=ExtResource("3_2s3cv")]
+transform = Transform3D(-2.28, 0, 1.9932394e-07, 0, 2.28, 0, -1.9932394e-07, 0, -2.28, 0.93830705, 0.31044054, 2.6486597)
+
+[node name="Flooring" type="Node3D" parent="." unique_id=418437985]
+
+[node name="floor" parent="Flooring" unique_id=1331014169 instance=ExtResource("3_lfnsh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="floor2" parent="Flooring" unique_id=1537031449 instance=ExtResource("3_lfnsh")]
+
+[node name="floor3" parent="Flooring" unique_id=2093447071 instance=ExtResource("3_lfnsh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="floor4" parent="Flooring" unique_id=1369095578 instance=ExtResource("3_lfnsh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+
+[node name="InteractableArea" parent="." unique_id=287222953 node_paths=PackedStringArray("slot_markers") instance=ExtResource("4_2s3cv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02368474)
+slot_markers = [NodePath("Marker3D"), NodePath("Marker3D2")]
+inv_max_size = 2
+
+[node name="Marker3D" parent="InteractableArea" index="0" unique_id=1011194072]
+transform = Transform3D(0.9999807, 0, 0.006213332, 0, 1, 0, -0.006213332, 0, 0.9999807, 1.0281286, 1.68794, 0.8352624)
+
+[node name="CollisionShape3D" parent="InteractableArea" index="1" unique_id=337957155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88996696, 0.7302246, 0.9886656)
+shape = SubResource("BoxShape3D_e2fbd")
+
+[node name="Marker3D2" type="Marker3D" parent="InteractableArea" unique_id=153335368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2393318, 1.68794, 0.867051)
+
+[node name="table" parent="." unique_id=364026694 instance=ExtResource("5_lfnsh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9431379, 0, 0.93114424)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=64781823]
+avoidance_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1161654855]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1886166468]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=1410730484]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PatienceBar" type="ProgressBar" parent="CanvasLayer/Control" unique_id=467701808]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+fill_mode = 3
+show_percentage = false
+
+[connection signal="item_placed" from="InteractableArea" to="." method="_on_interactable_area_item_placed"]
+
+[editable path="InteractableArea"]

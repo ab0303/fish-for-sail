@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ys16k7an0plv"]
+
+[ext_resource type="Script" uid="uid://bgmiewta1nxym" path="res://Boat/Stations/DockStation/dock_station.gd" id="1_7k1v2"]
+[ext_resource type="PackedScene" uid="uid://ctt6fwj0onf1v" path="res://Boat/Stations/DockStation/dock.glb" id="2_gahe2"]
+[ext_resource type="PackedScene" uid="uid://d2bvs4f0a6h0n" path="res://Boat/Floor/floor.glb" id="3_qo57d"]
+[ext_resource type="PackedScene" uid="uid://bldp72t5uka5s" path="res://Boat/Stations/TableStation/table_station.tscn" id="4_8osyf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7k1v2"]
+size = Vector3(1.7849121, 0.6826172, 1.8171387)
+
+[node name="DockStation" type="Node3D" unique_id=1215505033 node_paths=PackedStringArray("dirty_station") groups=["dock_stations"]]
+script = ExtResource("1_7k1v2")
+dirty_station = NodePath("NormalTable")
+
+[node name="dock" parent="." unique_id=1622681624 instance=ExtResource("2_gahe2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48094618, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1521624646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.41942215, 0)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1103016422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011352539, -0.1586914, -0.08605957)
+shape = SubResource("BoxShape3D_7k1v2")
+
+[node name="floor" parent="." unique_id=267579144 instance=ExtResource("3_qo57d")]
+transform = Transform3D(0.61, 0, 0, 0, 0.61, 0, 0, 0, 0.61, 3.7389245, -0.0686059, 0.0018945932)
+
+[node name="NormalTable" parent="." unique_id=1930660216 instance=ExtResource("4_8osyf")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 3.7254653, 0, 0)

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://i28pbcxyapw2"]
+
+[ext_resource type="Script" uid="uid://c7xi7am8u6o27" path="res://Boat/Stations/WheelStation/wheel_station.gd" id="1_ao4mt"]
+[ext_resource type="PackedScene" uid="uid://c4cpj83gj0xbu" path="res://Boat/Stations/WheelStation/Wheel.glb" id="2_ao4mt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lx2la"]
+size = Vector3(1.9102173, 2.4422607, 1)
+
+[node name="WheelStation" type="StaticBody3D" unique_id=1935628927]
+script = ExtResource("1_ao4mt")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1455602151 groups=["interactable_area"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1518843688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0030212402, 1.2621903, 0)
+shape = SubResource("BoxShape3D_lx2la")
+debug_color = Color(0.6480249, 0.5212676, 1.1551381e-06, 0.41960785)
+
+[node name="Wheel" parent="." unique_id=1942607190 instance=ExtResource("2_ao4mt")]
+transform = Transform3D(0.56, 0, 0, 0, -2.4478377e-08, -0.56, 0, 0.56, -2.4478377e-08, 0, 1.6179912, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1448726350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0030212402, 1.2621903, 0)
+shape = SubResource("BoxShape3D_lx2la")
+debug_color = Color(0.6480249, 0.5212676, 1.1551381e-06, 0.41960785)

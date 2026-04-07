@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cjxrv0752gj3o"]
+
+[ext_resource type="Script" uid="uid://ddqitlfifna71" path="res://Levels/boat.gd" id="1_tdl3j"]
+[ext_resource type="Script" uid="uid://c5i5lfuua4yk3" path="res://Boat/scripts/boat_stations.gd" id="4_wob0g"]
+[ext_resource type="PackedScene" uid="uid://5lmiyk6jk4oq" path="res://Player/Player.tscn" id="11_5gu6g"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jmksc"]
+size = Vector3(13.583923, 0.63391113, 13.731842)
+
+[node name="Boat" type="CharacterBody3D" unique_id=1922712640 groups=["main_boat"]]
+safe_margin = 0.1
+script = ExtResource("1_tdl3j")
+FORWARD_SPEED = 4.0
+
+[node name="BoatStations" type="Node3D" parent="." unique_id=527530510]
+script = ExtResource("4_wob0g")
+
+[node name="Player" parent="." unique_id=351450053 instance=ExtResource("11_5gu6g")]
+transform = Transform3D(0.9998477, 0, 0.017452406, 0, 1, 0, -0.017452406, 0, 0.9998477, -4.65185, 0.57796717, 1.1797724)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=173005774]
+transform = Transform3D(1, 0, 0, 0, 0.5923366, 0.8056906, 0, -0.8056906, 0.5923366, 0, 14.203, 0)
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=568012340]
+radius = 12.0
+vertices = PackedVector3Array(-6.5748577, 0, -7.797898, 6.6650553, 0, -7.7876678, 7.004035, 0, 5.808992, -6.4161234, 0, 5.857116)
+affect_navigation_mesh = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1570926387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9541168, 0)
+shape = SubResource("BoxShape3D_jmksc")

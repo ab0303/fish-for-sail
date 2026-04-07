@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bu0g0ps3i0leb"]
+
+[ext_resource type="PackedScene" uid="uid://cnhch3pfoaeot" path="res://Boat/Stations/CookingStation/grill.glb" id="1_5rrdf"]
+[ext_resource type="Script" uid="uid://dlao2qxlq81ij" path="res://Reusables/station.gd" id="1_6vjpc"]
+[ext_resource type="PackedScene" uid="uid://dxui8y73ive5c" path="res://Reusables/interactable_area.tscn" id="3_s7rx8"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_4hhc7"]
+viewport_path = NodePath("Sprite3D/SubViewport")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_up44w"]
+size = Vector3(2.4620361, 2.0581055, 1.7817993)
+
+[node name="CookingStation" type="StaticBody3D" unique_id=1056115079 node_paths=PackedStringArray("progress", "area")]
+script = ExtResource("1_6vjpc")
+progress = NodePath("Sprite3D/SubViewport/ProgressBar")
+area = NodePath("InteractableArea")
+speed = 100
+automatic = true
+action = "cook"
+
+[node name="grill" parent="." unique_id=1043659000 instance=ExtResource("1_5rrdf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1690641, 0, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=235119625]
+transform = Transform3D(0.28991768, 7.51271e-05, -0.019493919, -0.006465953, -0.016324725, -0.78283334, -0.002424458, 0.052521378, -0.24329306, -0.04883772, 2.209442, -0.91350555)
+billboard = 1
+transparent = false
+texture = SubResource("ViewportTexture_4hhc7")
+
+[node name="SubViewport" type="SubViewport" parent="Sprite3D" unique_id=534703526]
+
+[node name="ProgressBar" type="ProgressBar" parent="Sprite3D/SubViewport" unique_id=208978446]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+
+[node name="InteractableArea" parent="." unique_id=287222953 node_paths=PackedStringArray("slot_markers") instance=ExtResource("3_s7rx8")]
+slot_markers = [NodePath("Marker3D")]
+
+[node name="Marker3D" parent="InteractableArea" index="0" unique_id=1011194072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14880109, 1.6142321, 0)
+
+[node name="CollisionShape3D" parent="InteractableArea" index="1" unique_id=337957155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20452881, 0.52905273, -0.047027588)
+shape = SubResource("BoxShape3D_up44w")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1866514225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20452881, 0.52905273, -0.047027588)
+shape = SubResource("BoxShape3D_up44w")
+
+[editable path="InteractableArea"]

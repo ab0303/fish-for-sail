@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dtiy45dyq0p4j"]
+
+[ext_resource type="PackedScene" uid="uid://bx020ks2vbljl" path="res://Decor/platform.glb" id="1_ibub6"]
+
+[node name="Platform" type="Node3D" unique_id=455736665]
+
+[node name="platform" parent="." unique_id=748755187 instance=ExtResource("1_ibub6")]

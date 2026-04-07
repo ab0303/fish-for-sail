@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dmuoydu62bh3s"]
+
+[ext_resource type="Script" uid="uid://bkbndb0hqxh5d" path="res://Items/Plate/plate.gd" id="1_be3er"]
+[ext_resource type="PackedScene" uid="uid://drihovy8vf1d0" path="res://Items/Plate/Plate6.glb" id="3_be3er"]
+
+[node name="Plate" type="Node3D" unique_id=1121183929 node_paths=PackedStringArray("item_slots")]
+script = ExtResource("1_be3er")
+max_items = 2
+item_slots = [NodePath("Marker3D"), NodePath("Marker3D2")]
+
+[node name="Plate6" parent="." unique_id=1964461236 instance=ExtResource("3_be3er")]
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1092922564]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.3318411, 0.54079795, -0.0023911)
+
+[node name="Marker3D2" type="Marker3D" parent="." unique_id=511512135]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.30208212, 0.54079795, -0.034255743)

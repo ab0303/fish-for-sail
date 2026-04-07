@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://3c2ggw1bj4tm"]
+
+[ext_resource type="Script" uid="uid://bbk7ll2crvhlf" path="res://Reusables/item.gd" id="1_6mwo6"]
+[ext_resource type="PackedScene" uid="uid://bwwt3p5hu245q" path="res://Items/CookedFish/cooked_fish_v1.glb" id="2_8h1no"]
+[ext_resource type="Texture2D" uid="uid://dwgb1mvpnslhd" path="res://Items/egglemon_fish/cooked_fish.png" id="2_lvui7"]
+
+[node name="cooked_fish" type="Node3D" unique_id=19458677]
+script = ExtResource("1_6mwo6")
+type = "cooked_fish"
+img = ExtResource("2_lvui7")
+
+[node name="cooked_fish_v1" parent="." unique_id=1738946281 instance=ExtResource("2_8h1no")]
+transform = Transform3D(0.42, 0, 0, 0, 0.42, 0, 0, 0, 0.42, 0, 0, 0)

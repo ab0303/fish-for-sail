@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://jrhv662lqqmw"]
+
+[ext_resource type="Script" uid="uid://bbk7ll2crvhlf" path="res://Reusables/item.gd" id="1_hgn23"]
+[ext_resource type="PackedScene" uid="uid://c4q15h0x8mduy" path="res://Items/Fish/fish_v1.glb" id="3_6ik3a"]
+
+[node name="Fish" type="Node3D" unique_id=2067137303]
+script = ExtResource("1_hgn23")
+type = "fish"
+
+[node name="fish_v1" parent="." unique_id=570319036 instance=ExtResource("3_6ik3a")]
+transform = Transform3D(0.385, 0, 0, 0, 0.385, 0, 0, 0, 0.385, 0, 0, 0)

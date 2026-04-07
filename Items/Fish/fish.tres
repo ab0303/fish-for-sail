@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://bqnu87f2t6f8t"]
+
+[ext_resource type="Script" uid="uid://dxgmvdnh5os2i" path="res://Reusables/item_resource.gd" id="1_jn6rs"]
+[ext_resource type="PackedScene" uid="uid://c4q15h0x8mduy" path="res://Items/Fish/fish_v1.glb" id="1_ljtuy"]
+
+[resource]
+script = ExtResource("1_jn6rs")
+scene = ExtResource("1_ljtuy")
+item_name = "fish"
+metadata/_custom_type_script = "uid://dxgmvdnh5os2i"

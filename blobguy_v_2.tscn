@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://dtqvqbis2qnxl"]
+
+[ext_resource type="PackedScene" uid="uid://dh4amlqjiwcim" path="res://Player/model/blobguy_v2.glb" id="1_k3m7w"]
+
+[node name="blobguy_v2" unique_id=381592949 instance=ExtResource("1_k3m7w")]
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(691484771) index="0" unique_id=1452481036]
+bones/2/rotation = Quaternion(-0.4750648, -0.4943154, 0.4902803, 0.53813654)
+bones/3/rotation = Quaternion(1.9898634e-08, -0.7069846, 0.7071069, -0.013141021)
+bones/4/rotation = Quaternion(-0.01239559, 0.6651757, 0.74655926, 0.0060749324)
+bones/5/rotation = Quaternion(-0.057784103, -0.017405106, 0.012182744, 0.998103)
+bones/6/rotation = Quaternion(0.54320717, 0.45120418, 0.54697764, -0.4496181)
+bones/7/rotation = Quaternion(-0.38274962, 0.28342786, 0.20689891, 0.8546136)
+bones/8/rotation = Quaternion(-0.2223747, -0.05082655, -0.011225186, 0.9735709)
+bones/9/rotation = Quaternion(-0.06949336, 0.35079378, -0.06316732, 0.9317319)
+bones/13/rotation = Quaternion(0.024813136, 0.012779414, 0.0009935744, 0.99961)
+bones/15/rotation = Quaternion(-0.030783204, -0.010481409, -0.00084919453, 0.99947083)
+bones/17/rotation = Quaternion(0.5595447, -0.43208903, -0.55655146, -0.4364164)
+bones/18/rotation = Quaternion(-0.3892076, -0.26516885, -0.2311157, 0.8513451)
+bones/19/rotation = Quaternion(-0.15889128, 0.033860832, 0.080962196, 0.9833881)
+bones/20/rotation = Quaternion(-0.07633672, -0.24136184, 0.036512636, 0.9667389)
+bones/23/rotation = Quaternion(0.06446587, 0.10108291, -0.7008052, 0.70320594)
+bones/24/rotation = Quaternion(-0.43651208, 0.4355769, -0.52412105, 0.5873901)
+
+[node name="SpringBoneSimulator3D" type="SpringBoneSimulator3D" parent="Armature/Skeleton3D" index="2" unique_id=185698509]
+setting_count = 3
+settings/0/root_bone_name = "Bone.06"
+settings/0/root_bone = 12
+settings/0/end_bone_name = "Bone.07"
+settings/0/end_bone = 13
+settings/0/extend_end_bone = false
+settings/0/center_from = 0
+settings/0/individual_config = false
+settings/0/rotation_axis = 3
+settings/0/radius/value = 0.02
+settings/0/radius/damping_curve = null
+settings/0/stiffness/value = 8.45
+settings/0/stiffness/damping_curve = null
+settings/0/drag/value = 1.0
+settings/0/drag/damping_curve = null
+settings/0/gravity/value = 0.0
+settings/0/gravity/damping_curve = null
+settings/0/gravity/direction = Vector3(0, -1, 0)
+settings/0/joints/0/bone_name = "Bone.06"
+settings/0/joints/0/bone = 12
+settings/0/joints/1/bone_name = "Bone.07"
+settings/0/joints/1/bone = 13
+settings/0/enable_all_child_collisions = true
+settings/0/exclude_collision_count = 0
+settings/1/root_bone_name = "Bone.16.L"
+settings/1/root_bone = 7
+settings/1/end_bone_name = "Bone.13.L"
+settings/1/end_bone = 8
+settings/1/extend_end_bone = false
+settings/1/center_from = 0
+settings/1/individual_config = false
+settings/1/rotation_axis = 3
+settings/1/radius/value = 0.02
+settings/1/radius/damping_curve = null
+settings/1/stiffness/value = 2.89
+settings/1/stiffness/damping_curve = null
+settings/1/drag/value = 1.0
+settings/1/drag/damping_curve = null
+settings/1/gravity/value = 0.0
+settings/1/gravity/damping_curve = null
+settings/1/gravity/direction = Vector3(0, -1, 0)
+settings/1/joints/0/bone_name = "Bone.16.L"
+settings/1/joints/0/bone = 7
+settings/1/joints/1/bone_name = "Bone.13.L"
+settings/1/joints/1/bone = 8
+settings/1/enable_all_child_collisions = true
+settings/1/exclude_collision_count = 0
+settings/2/root_bone_name = "Bone.16.R"
+settings/2/root_bone = 18
+settings/2/end_bone_name = "Bone.13.R"
+settings/2/end_bone = 19
+settings/2/extend_end_bone = false
+settings/2/center_from = 0
+settings/2/individual_config = false
+settings/2/rotation_axis = 3
+settings/2/radius/value = 0.02
+settings/2/radius/damping_curve = null
+settings/2/stiffness/value = 2.89
+settings/2/stiffness/damping_curve = null
+settings/2/drag/value = 1.0
+settings/2/drag/damping_curve = null
+settings/2/gravity/value = 0.0
+settings/2/gravity/damping_curve = null
+settings/2/gravity/direction = Vector3(0, -1, 0)
+settings/2/joints/0/bone_name = "Bone.16.R"
+settings/2/joints/0/bone = 18
+settings/2/joints/1/bone_name = "Bone.13.R"
+settings/2/joints/1/bone = 19
+settings/2/enable_all_child_collisions = true
+settings/2/exclude_collision_count = 0

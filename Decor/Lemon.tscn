@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cv6n2ekjxsxth"]
+
+[ext_resource type="Script" uid="uid://bbk7ll2crvhlf" path="res://Reusables/item.gd" id="1_ic0gq"]
+[ext_resource type="PackedScene" uid="uid://xyf51rd4pl7a" path="res://Decor/Lemon.glb" id="1_vkc78"]
+
+[node name="lemon" type="Node3D" unique_id=523509650]
+script = ExtResource("1_ic0gq")
+type = "lemon"
+
+[node name="Lemon" parent="." unique_id=762262166 instance=ExtResource("1_vkc78")]
+transform = Transform3D(0.15, 0, 0, 0, -0.07518583, 0.12979636, 0, -0.12979636, -0.07518583, -0.885658, 0, 0)

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://dvio8mhoxacch"]
+
+[ext_resource type="PackedScene" uid="uid://dmuoydu62bh3s" path="res://Items/Plate/plate.tscn" id="1_t6non"]
+[ext_resource type="Script" uid="uid://dxgmvdnh5os2i" path="res://Reusables/item_resource.gd" id="2_mmrfe"]
+
+[resource]
+script = ExtResource("2_mmrfe")
+scene = ExtResource("1_t6non")
+item_name = "plate"
+metadata/_custom_type_script = "uid://dxgmvdnh5os2i"
